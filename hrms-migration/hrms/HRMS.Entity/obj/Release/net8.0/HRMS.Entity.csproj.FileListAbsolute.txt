@@ -1,0 +1,15 @@
+/var/www/hrms-migration/hrms/HRMS.Entity/bin/Release/net8.0/HRMS.Entity.deps.json
+/var/www/hrms-migration/hrms/HRMS.Entity/bin/Release/net8.0/HRMS.Entity.runtimeconfig.json
+/var/www/hrms-migration/hrms/HRMS.Entity/bin/Release/net8.0/HRMS.Entity.dll
+/var/www/hrms-migration/hrms/HRMS.Entity/bin/Release/net8.0/HRMS.Entity.pdb
+/var/www/hrms-migration/hrms/HRMS.Entity/obj/Release/net8.0/HRMS.Entity.csproj.AssemblyReference.cache
+/var/www/hrms-migration/hrms/HRMS.Entity/obj/Release/net8.0/HRMS.Entity.GeneratedMSBuildEditorConfig.editorconfig
+/var/www/hrms-migration/hrms/HRMS.Entity/obj/Release/net8.0/HRMS.Entity.AssemblyInfoInputs.cache
+/var/www/hrms-migration/hrms/HRMS.Entity/obj/Release/net8.0/HRMS.Entity.AssemblyInfo.cs
+/var/www/hrms-migration/hrms/HRMS.Entity/obj/Release/net8.0/HRMS.Entity.csproj.CoreCompileInputs.cache
+/var/www/hrms-migration/hrms/HRMS.Entity/obj/Release/net8.0/HRMS.Entity.sourcelink.json
+/var/www/hrms-migration/hrms/HRMS.Entity/obj/Release/net8.0/HRMS.Entity.dll
+/var/www/hrms-migration/hrms/HRMS.Entity/obj/Release/net8.0/refint/HRMS.Entity.dll
+/var/www/hrms-migration/hrms/HRMS.Entity/obj/Release/net8.0/HRMS.Entity.pdb
+/var/www/hrms-migration/hrms/HRMS.Entity/obj/Release/net8.0/HRMS.Entity.genruntimeconfig.cache
+/var/www/hrms-migration/hrms/HRMS.Entity/obj/Release/net8.0/ref/HRMS.Entity.dll

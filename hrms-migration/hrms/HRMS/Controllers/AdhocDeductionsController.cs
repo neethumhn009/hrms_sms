@@ -1,0 +1,64 @@
+﻿using HRMS.Entity.DTO.Adhoc;
+using HRMS.Services.Common.Behaviors;
+using HRMS.Services.Interfaces;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+
+namespace HRMS.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class AdhocDeductionsController : ControllerBase
+    {
+        private readonly IAdhocDeductionService _svc;
+        private readonly IAdhocDeductionService _deductionService;
+        public AdhocDeductionsController(IAdhocDeductionService svc) => _svc = svc;
+
+        [HttpGet("school/{schoolId:int}")]
+        public async Task<ActionResult<Result<IEnumerable<AdhocComponentDto>>>> GetBySchool(int schoolId)
+        {
+            var res = await _svc.GetBySchoolAsync(schoolId);   // use _svc, not _deductionService
+            var code = int.TryParse(res.StatusCode, out var c) ? c : 200;
+            return StatusCode(code, res);
+        }
+
+
+        [HttpGet("{id:int}")]
+        public async Task<ActionResult<AdhocComponentDto>> GetById(int id)
+        {
+            var item = await _svc.GetByIdAsync(id);
+            return item is null ? NotFound() : Ok(item);
+        }
+
+        // POST: api/AdhocDeductions
+        [HttpPost]
+        public async Task<ActionResult<Result<AdhocComponentDto>>> Create([FromBody] AdhocComponentCreateDto dto)
+        {
+            if (!ModelState.IsValid) return ValidationProblem(ModelState);
+            var res = await _svc.CreateAsync(dto);
+            var code = int.TryParse(res.StatusCode, out var c)
+                ? c
+                : (res.Success ? 201 : 400);
+            return StatusCode(code, res);
+        }
+
+
+        // PUT: api/AdhocDeductions/5
+        [HttpPut("{id:int}")]
+        public async Task<ActionResult<AdhocComponentDto>> Update(int id, [FromBody] AdhocComponentUpdateDto dto)
+        {
+            var updated = await _svc.UpdateAsync(id, dto);
+            return updated is null ? NotFound() : Ok(updated);
+        }
+
+        // DELETE: api/AdhocDeductions/5
+        [HttpDelete("{id:int}")]
+        public async Task<IActionResult> Delete(int id,int schoolId)
+        {
+            var result = await _svc.DeleteWithResultAsync(id,schoolId); // <-- use rich method
+            var code = int.TryParse(result.StatusCode, out var c) ? c : (result.Success ? 200 : 400);
+            return StatusCode(code, result); // returns wrapper with message
+        }
+    }
+}
